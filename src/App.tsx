@@ -15,6 +15,7 @@ export default function App() {
   const [checkins, setCheckins] = usePersistent<Record<string, string[]>>('kr.checkins', {});
   const [tab, setTab] = useState<Tab>('reels');
   const [editing, setEditing] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   const kundli = useMemo(() => profile && computeKundli({
     utc: localToUtc(profile.date, profile.time, profile.place.tz),
@@ -43,7 +44,9 @@ export default function App() {
             </div>
             <div className="actions">
               <button className="ghost" onClick={() => setEditing(true)}>Edit birth details & avatar</button>
-              <button className="ghost danger" onClick={() => { if (confirm('Erase your profile and check-ins from this device?')) { setProfile(null); setCheckins({}); } }}>Start over</button>
+              <button className="ghost danger" onClick={() => { if (confirmReset) { setProfile(null); setCheckins({}); setConfirmReset(false); } else setConfirmReset(true); }}>
+                {confirmReset ? 'Tap again to erase everything' : 'Start over'}
+              </button>
             </div>
             <p className="disclaimer">Everything stays on this device. Charts use sidereal positions (Lahiri), whole-sign houses, mean nodes and Vimshottari dasha.</p>
           </div>
