@@ -36,6 +36,8 @@ export function startAmbient(ac: AudioContext, planet: PlanetId, dest: AudioNode
 }
 
 export function canRecord() {
+  // Embedded (e.g. sandboxed) pages can't start downloads.
+  if (window.self !== window.top) return false;
   return typeof MediaRecorder !== 'undefined' && typeof HTMLCanvasElement.prototype.captureStream === 'function';
 }
 
